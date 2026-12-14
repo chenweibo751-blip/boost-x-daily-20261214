@@ -31,6 +31,11 @@ function main(): void {
     if (typeof post !== "string") {
       fail("each post must be a string URL");
     }
+    if (post.includes("?") || post.includes("#")) {
+      fail(
+        `post URL must not contain a query string (?) or fragment (#): ${post}`,
+      );
+    }
     if (!post.startsWith(PREFIX)) {
       fail(`post must start with ${PREFIX}: ${post}`);
     }
